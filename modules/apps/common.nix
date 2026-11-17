@@ -25,6 +25,7 @@
     onlyoffice-desktopeditors
     proton-vpn
     remmina
+    unstable.rssguard # Todo: On unstable because of major version jump, put back on stable later
     qbittorrent
     qdirstat
     vlc
