@@ -87,6 +87,7 @@
   networking.firewall.enable = true;
   networking.firewall.allowedTCPPorts = [ 
     3389 # Gnome Remote Desktop / RDP
+    8188
   ];
 
   # This value determines the NixOS release from which the default
