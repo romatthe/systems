@@ -17,7 +17,19 @@ let
       hash = "sha256-VlwBRDfT3T+ykLEWFisHEC85x59rn9iDnk/yey19gog=";
     };
   });
-  samrewritten = pkgs.unstable.samrewritten.overrideAttrs (old: {
+  # v1.6.6 finds GetSubscribedApps by name, older versions list no games on current Steam
+  samrewritten = pkgs.unstable.samrewritten.overrideAttrs (finalAttrs: old: {
+    version = "1.6.6";
+    src = pkgs.fetchFromGitHub {
+      owner = "PaulCombal";
+      repo = "SamRewritten";
+      tag = "v${finalAttrs.version}";
+      hash = "sha256-bEQSXXyQM5RT3fQO9vvS6zPyAb7ZwgsbUhr07G3XjV0=";
+    };
+    cargoDeps = pkgs.unstable.rustPlatform.fetchCargoVendor {
+      inherit (finalAttrs) pname version src;
+      hash = "sha256-Sw7FrHG0O18Sv37cGpIW4Gxv2TleuVWxyGvvKQpLTMk=";
+    };
     nativeBuildInputs = old.nativeBuildInputs ++ [ pkgs.imagemagick ];
     postInstall = old.postInstall + ''
       install -Dm644 package/samrewritten.desktop $out/share/applications/samrewritten.desktop
