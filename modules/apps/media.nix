@@ -4,7 +4,7 @@
     spotify
 
     # Subsonic clients
-    sonixd
+    feishin
     #sublime-music # No longer maintained :(
     # Uses a bizarre toolkit that cannot be compiled for both X11 and Wayland at the same time.
     # The Wayland build seems to be very, very broken for now?

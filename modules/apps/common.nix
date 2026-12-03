@@ -17,15 +17,15 @@
 
     # Apps
     bitwarden-cli
-    # bitwarden-desktop # Packaged with insecure Electron because of course lol
+    bitwarden-desktop # Packaged with insecure Electron because of course lol
     filezilla
     gimp
     imhex
-    libreoffice-fresh
+    libreoffice-stable
     onlyoffice-desktopeditors
     proton-vpn
     remmina
-    unstable.rssguard # Todo: On unstable because of major version jump, put back on stable later
+    rssguard
     qbittorrent
     qdirstat
     vlc

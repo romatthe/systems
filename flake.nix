@@ -2,11 +2,11 @@
   description = "NixOS system configurations for all my machines";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-old.url = "github:nixos/nixpkgs/nixos-23.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     nixpkgs-unstable-claude.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     nur.url = "github:nix-community/NUR";
     nur.inputs.nixpkgs.follows = "nixpkgs-unstable";
@@ -31,6 +31,10 @@
               system = final.stdenv.hostPlatform.system;
               config = {
                 allowUnfree = true;
+                permittedInsecurePackages = [
+                  "clion-2026.2.4.1"
+		  "rider-2026.2.4"
+                ];
               };
             };
             # Old NixOS on 23.11

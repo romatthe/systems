@@ -12,7 +12,7 @@
     dynein
     gh
     infracost
-    localstack
+    # localstack # Classic rugpull
     nosql-workbench
     opentofu
     terraform

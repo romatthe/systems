@@ -1,9 +1,9 @@
 { lib, pkgs, ... }:
 
 let 
-  customEmacs = pkgs.emacs30-pgtk.overrideAttrs (attrs: {
+  customEmacs = pkgs.emacs-pgtk.overrideAttrs (attrs: {
     # Remove the Emacs (Client) desktop entries
-    postInstall = pkgs.emacs30-pgtk.postInstall + ''
+    postInstall = pkgs.emacs-pgtk.postInstall + ''
       rm $out/share/applications/emacsclient*.desktop
     '';
   });
@@ -99,11 +99,6 @@ in {
     imagemagick         # for image-dired
     pinentry-emacs      # in-emacs gnupg prompts
     zstd                # for undo-fu-session/undo-tree compression
-
-    # Spell Checker
-    (aspellWithDicts (ds: with ds; [
-      en en-computers en-science
-    ]))
 
     editorconfig-core-c # per-project style config
     sqlite              # for org-roam

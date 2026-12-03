@@ -1,4 +1,4 @@
 { pkgs, ... }:
 {
-  services.dbus.packages = [ pkgs.gcr ];
+  services.dbus.packages = [ pkgs.gcr_4 ];
 }
