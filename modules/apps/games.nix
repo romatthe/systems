@@ -207,6 +207,7 @@ in {
     opentrack
     protonup-ng
     samrewritten
+    savewatcher         # Automatic backups of DOS game saves
     # unstable.samrewritten
     steam-cleaner
     steam-metadata-editor

@@ -14,6 +14,7 @@ final: prev: {
   nxdumpclient                = prev.callPackage ./nxdumpclient { };
   pcsx2-pgs                   = prev.callPackage ./pcsx2-pgs { };
   redumper                    = prev.callPackage ./redumper { };
+  savewatcher                 = prev.callPackage ./savewatcher { };
   steam-cleaner               = prev.callPackage ./steam-cleaner { };
   steam-metadata-editor       = prev.callPackage ./steam-metadata-editor { };
   universal-dreamcast-patcher = prev.callPackage ./universal-dreamcast-patcher { };
