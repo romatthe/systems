@@ -25,6 +25,7 @@ final: prev: {
   yuzu                        = prev.callPackage ./yuzu { };
   
   # Pre-packaged DOSBOX games
+  dosbox-azrael         = prev.callPackage ./dosbox-azrael { };
   dosbox-bak            = prev.callPackage ./dosbox-bak { };
   dosbox-mmwox          = prev.callPackage ./dosbox-mmwox { };
 
