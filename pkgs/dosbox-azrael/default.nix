@@ -1,5 +1,6 @@
 { lib
 , stdenvNoCC
+, callPackage
 , makeDesktopItem
 , dosbox-staging
 , fetchzip
@@ -21,6 +22,7 @@ let
     '';
     sha256 = "749a3ceece8e85f9d51b3956a24a8e5d05543c02cd30cb4dc4143028fe9fb5be";
   };
+  patcher = callPackage ./patcher.nix { };
   launcher = writeShellScript "launch-dosbox-azrael" ''
     # Make sure the save directory is created
     mkdir -p ~/.local/share/dosbox-saves/azrael
@@ -139,5 +141,12 @@ in stdenvNoCC.mkDerivation rec {
       EOF
 
       runHook postInstall
+    '';
+
+    postInstall = ''
+      # Patch control quirks and remap keys
+      ${patcher}/bin/azrael-patcher $out/share/azrael/files/AZRAEL
+      # Configure the game to use General MIDI playback
+      ${patcher}/bin/azrael-patcher --midi $out/share/azrael/files/AZRAEL
     '';
 }
