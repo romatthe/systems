@@ -109,6 +109,7 @@ in stdenvNoCC.mkDerivation rec {
       glshader = crt-auto
 
       [dosbox]
+      automount = false      ; we're mounting things ourselves so we can add an overlay
       machine = svga_s3      ; default; good VESA support for the SVGA modes
       memsize = 16
 
@@ -121,6 +122,12 @@ in stdenvNoCC.mkDerivation rec {
       ; cpu_cycles_protected = 250000
       ; cpu_throttle = on
 
+      [midi]
+      mididevice      = alsa
+      midiconfig      = 128:0
+      mpu401          = intelligent
+      raw_midi_output = false
+
       [autoexec]
       mount c "$out/share/azrael/files"
       mount c "~/.local/share/dosbox-saves/azrael" -t overlay
@@ -129,7 +136,6 @@ in stdenvNoCC.mkDerivation rec {
       cd AZRAEL
       ..\AZW.COM
       call AZRAEL.BAT
-      exit
       EOF
 
       runHook postInstall
