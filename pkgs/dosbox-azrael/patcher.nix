@@ -11,8 +11,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "romatthe";
     repo = "azrael-patcher";
-    rev = "919ae2b896bc238914e841c29624b40fb9cb36f9";
-    hash = "sha256-+wK2khUGRgVfAzdwLK8XUGuLaJuvNlPRKDd9QqAwM7Y=";
+    rev = "a525b1ba8dc1bd461bf78413dd5e29273060e277";
+    hash = "sha256-+ht1hRJfMnRHRV2L5hIMVjjqdZR4zRHf1H7syqbBtao=";
   };
 
   buildInputs = [ python3 ];

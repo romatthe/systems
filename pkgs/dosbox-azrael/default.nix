@@ -2,7 +2,7 @@
 , stdenvNoCC
 , callPackage
 , makeDesktopItem
-, dosbox-staging
+, dosbox-staging-next
 , fetchzip
 , imagemagick
 , innoextract
@@ -31,7 +31,7 @@ let
     ${nuked-sc55}/bin/nuked-sc55 -p0:128 -gs & pid_nuked=$!
     sleep 2
 
-    ${dosbox-staging}/bin/dosbox-staging --working-dir @out@/share/azrael & pid_dosbox=$!
+    ${dosbox-staging-next}/bin/dosbox-staging --working-dir @out@/share/azrael & pid_dosbox=$!
 
     # Cleaunup
     wait $pid_dosbox
@@ -145,7 +145,7 @@ in stdenvNoCC.mkDerivation rec {
 
     postInstall = ''
       # Patch control quirks and remap keys
-      ${patcher}/bin/azrael-patcher $out/share/azrael/files/AZRAEL
+      ${patcher}/bin/azrael-patcher --controls $out/share/azrael/files/AZRAEL
       # Configure the game to use General MIDI playback
       ${patcher}/bin/azrael-patcher --midi $out/share/azrael/files/AZRAEL
     '';
