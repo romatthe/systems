@@ -136,8 +136,10 @@ in stdenvNoCC.mkDerivation rec {
       mount c ~/.local/share/dosbox-saves/azrael -t overlay
       c:
       cd AZRAEL
+      cls
       ..\AZW.COM
       call AZRAEL.BAT
+      exit
       EOF
 
       runHook postInstall
