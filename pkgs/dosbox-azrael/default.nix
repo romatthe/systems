@@ -2,11 +2,12 @@
 , stdenvNoCC
 , callPackage
 , makeDesktopItem
+# , dosbox-staging
 , dosbox-staging-next
 , fetchzip
 , imagemagick
 , innoextract
-, nuked-sc55
+, savewatcher
 , requireFile
 , writeShellScript
 }:
@@ -24,18 +25,17 @@ let
   };
   patcher = callPackage ./patcher.nix { };
   launcher = writeShellScript "launch-dosbox-azrael" ''
+    SHORT_NAME="azrael"
+
+    SAVE_DIR="$HOME/.local/share/dosbox-saves/$SHORT_NAME/AZRAEL"
+    BACKUP_DIR="$HOME/.local/share/dosbox-saves/$SHORT_NAME/backup"
+
     # Make sure the save directory is created
-    mkdir -p ~/.local/share/dosbox-saves/azrael
+    mkdir -p "$SAVE_DIR"
 
-    # Run Nuked-SC55 for MIDI music
-    ${nuked-sc55}/bin/nuked-sc55 -p0:128 -gs & pid_nuked=$!
-    sleep 2
-
-    ${dosbox-staging-next}/bin/dosbox-staging --working-dir @out@/share/azrael & pid_dosbox=$!
-
-    # Cleaunup
-    wait $pid_dosbox
-    kill $pid_nuked
+    # Run DOSBox with the savewatcher, savewatcher exists upon DOSBox exit
+    ${savewatcher}/bin/savewatch --pattern "*" "$SAVE_DIR" "$BACKUP_DIR" \
+      -- ${dosbox-staging-next}/bin/dosbox-staging --working-dir @out@/share/azrael
   '';
 in stdenvNoCC.mkDerivation rec {
     pname = "dosbox-azrael";
@@ -105,35 +105,35 @@ in stdenvNoCC.mkDerivation rec {
       [sdl]
       fullscreen = true
       pause_when_inactive = true
-      vsync = true
+      # For a system with VRR, `vsync = false` and `presentation-mode = dos-rate` is often the most sensible setting.
+      # In dosbox-staging 0.83+, turning enabling vsync on a 300Hz screen slowed things to an absolute crawl.
+      # Also, there isn't any tearing on Wayland anyway.
+      vsync = false
+      presentation_mode = dos-rate
 
       [render]
       glshader = crt-auto
 
       [dosbox]
-      automount = false      ; we're mounting things ourselves so we can add an overlay
-      machine = svga_s3      ; default; good VESA support for the SVGA modes
+      automount = false
+      machine = svga_s3
       memsize = 16
 
       [cpu]
-      core = dynamic         ; 'auto' would also pick dynamic in protected mode
+      core = dynamic
       cputype = pentium
-      cpu_cycles = 3000      ; real mode (installer, setup)
+      cpu_cycles = 3000
       cpu_cycles_protected = max
-      ; Fallback if 'max' makes things erratic:
-      ; cpu_cycles_protected = 250000
-      ; cpu_throttle = on
+      # cpu_cycles_protected = 800000
+      cpu_throttle = on
 
       [midi]
-      mididevice      = alsa
-      midiconfig      = 128:0
-      mpu401          = intelligent
-      raw_midi_output = false
+      mididevice = soundcanvas
 
       [autoexec]
-      mount c "$out/share/azrael/files"
-      mount c "~/.local/share/dosbox-saves/azrael" -t overlay
-      imgmount d ./cdrom/AZT.CUE -t cdrom
+      mount d $out/share/azrael/cdrom/AZT.CUE
+      mount c $out/share/azrael/files
+      mount c ~/.local/share/dosbox-saves/azrael -t overlay
       c:
       cd AZRAEL
       ..\AZW.COM

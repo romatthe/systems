@@ -139,6 +139,7 @@ in {
     wurm-explorer # Wurm Online swiss army knife
 
     # Commercial dosbox games
+    dosbox-azrael
     dosbox-bak
     # dosbox-mmwox
 
