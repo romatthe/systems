@@ -7,10 +7,12 @@ final: prev: {
   };
   awscli-local                = prev.callPackage ./awscli-local { };
   binaryobjectscanner         = prev.callPackage ./binaryobjectscanner { };
+  dosbox-staging-next         = final.callPackage ./dosbox-staging-next { };
   fsuae-launcher-ng           = prev.callPackage ./fsuae-launcher-ng { };
   helidon-cli                 = prev.callPackage ./helidon-cli { };
   luxtorpeda                  = prev.callPackage ./luxtorpeda { };
   nuked-sc55                  = prev.callPackage ./nuked-sc55 { };
+  nuked-sc55-clap             = prev.callPackage ./nuked-sc55-clap { };
   nxdumpclient                = prev.callPackage ./nxdumpclient { };
   pcsx2-pgs                   = prev.callPackage ./pcsx2-pgs { };
   redumper                    = prev.callPackage ./redumper { };
