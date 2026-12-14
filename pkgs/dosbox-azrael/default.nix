@@ -123,9 +123,10 @@ in stdenvNoCC.mkDerivation rec {
       core = dynamic
       cputype = pentium
       cpu_cycles = 3000
-      cpu_cycles_protected = max
-      # cpu_cycles_protected = 800000
-      cpu_throttle = on
+      # cpu_cycles_protected = max
+      # cpu_throttle = on
+      cpu_cycles_protected = 240000
+      cpu_throttle = off
 
       [midi]
       mididevice = soundcanvas
