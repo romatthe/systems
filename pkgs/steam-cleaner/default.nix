@@ -2,16 +2,16 @@
 
 rustPlatform.buildRustPackage rec {
   pname = "steam-cleaner";
-  version = "1.0.0";
+  version = "1.1.0";
 
   src = fetchFromGitHub {
     owner = "romatthe";
     repo = pname;
     rev = "v${version}";
-    hash = "sha256-G7BrVYtTi8kIH4rNhcj8EYbQh0tvq8KgbCWfGfVuON4=";
+    hash = "sha256-oq7DpQSrh3gCZtuzL6L9sO6/S8+pJ8L59CF43elww1A=";
   };
 
-  cargoHash = "sha256-cfdmIuEcWg4Xqvp8O+Y2LBRV2Anu7B2J4VwFEaG6N6M=";
+  cargoHash = "sha256-FWqVI2NViVyJXntrpOOUEdLItmNJPxHgxCHWf77CJ6w=";
 
   meta = with lib; {
     license = licenses.mit;
